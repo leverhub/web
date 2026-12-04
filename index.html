@@ -28,6 +28,7 @@
     "name": "LeverHUB",
     "url": "https://leverhub.lat",
     "email": "contacto@leverhub.lat",
+    "telephone": "+51966835740",
     "slogan": "Datos que activan, equipos que escalan.",
     "description": "Business Growth Partner en LATAM. Conectamos estrategia comercial, marketing, transformación digital e IA aplicada para convertir oportunidades en crecimiento rentable.",
     "areaServed": "Latin America"
@@ -182,6 +183,14 @@
       flex-shrink: 0;
     }
 
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      max-width: 170px;
+      object-fit: contain;
+      display: block;
+    }
+
     .brand-wordmark {
       font-family: var(--font-display);
       font-size: 1.38rem;
@@ -264,9 +273,14 @@
       color: var(--accent-btn-text);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--accent-btn-hover);
       transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -768,6 +782,11 @@
       transition: border-color var(--transition);
     }
 
+    .form-group input[type="date"],
+    .form-group input[type="time"] {
+      color-scheme: light;
+    }
+
     .form-group input:focus,
     .form-group textarea:focus,
     .form-group select:focus {
@@ -777,9 +796,21 @@
 
     .form-status {
       margin-top: 12px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--accent);
       min-height: 20px;
+    }
+
+    .form-status.is-sent {
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+    }
+
+    .form-status.is-error {
+      color: #B91C1C;
     }
 
     .site-footer {
@@ -863,6 +894,10 @@
       .metrics-grid {
         grid-template-columns: 1fr;
       }
+
+      .brand-logo-img {
+        height: 32px;
+      }
     }
   </style>
 </head>
@@ -873,17 +908,16 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-logo" aria-label="LeverHUB inicio">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="8" cy="27" r="3.5" stroke="#E6FBF1" stroke-width="2.2"/>
-          <circle cx="14.5" cy="14" r="3.5" stroke="#E6FBF1" stroke-width="2.2"/>
-          <circle cx="21.5" cy="19.5" r="3.5" stroke="#E6FBF1" stroke-width="2.2"/>
-          <circle cx="29" cy="7.5" r="4.2" fill="#3ECF8E" stroke="#9BE8C4" stroke-width="1.8"/>
-          <line x1="10.2" y1="24" x2="12.6" y2="17" stroke="#E6FBF1" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="17.2" y1="16.2" x2="19" y2="17.5" stroke="#E6FBF1" stroke-width="2.2" stroke-linecap="round"/>
-          <line x1="23.5" y1="16.5" x2="26.5" y2="11" stroke="#3ECF8E" stroke-width="2.2" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-wordmark">Lever<span>HUB</span></span>
+      <a href="#inicio" class="brand-logo" aria-label="LeverHUB inicio" onclick="closeMenu()">
+        <img
+          src="logo-leverhub.png"
+          alt="LeverHUB"
+          width="160"
+          height="36"
+          class="brand-logo-img"
+          onerror="this.style.display='none'; document.getElementById('brandFallbackText').style.display='inline';"
+        />
+        <span id="brandFallbackText" class="brand-wordmark" style="display:none;">Lever<span>HUB</span></span>
       </a>
 
       <nav aria-label="Navegación principal">
@@ -1249,15 +1283,15 @@
               Si ya tienes claro el reto de tu empresa, escríbenos directamente por WhatsApp o correo ejecutivo para coordinar tu diagnóstico de 30 minutos.
             </p>
 
-            <a href="https://wa.me/51999999999" target="_blank" rel="noopener noreferrer" id="whatsappBtn" class="btn btn-whatsapp" style="width: 100%;" onclick="openWhatsApp(event)">
-              <span data-i18n="btn_whatsapp">Conversar por WhatsApp (+51 999 999 999)</span>
+            <a href="https://wa.me/51966835740" target="_blank" rel="noopener noreferrer" id="whatsappBtn" class="btn btn-whatsapp" style="width: 100%;" onclick="openWhatsApp(event)">
+              <span data-i18n="btn_whatsapp">Conversar por WhatsApp (+51 966 835 740)</span>
             </a>
 
             <div class="high-intent-channels">
               <div class="channel-row">
                 <div>
                   <div class="channel-label" data-i18n="lbl_direct_email">Correo directo</div>
-                  <a href="mailto:leverhub.latam@gmail.com?subject=Diagn%C3%B3stico%20de%20crecimiento%20-%20LeverHUB" class="channel-link" onclick="trackEvent('contact_email_click', {location: 'contact_box'})">
+                  <a href="#contacto" class="channel-link" onclick="focusLeadForm(event)">
                     contacto@leverhub.lat
                   </a>
                 </div>
@@ -1304,9 +1338,16 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="preferredDate" data-i18n="lbl_date">Fecha y horario tentativo (opcional)</label>
-            <input id="preferredDate" name="preferredDate" type="text" placeholder="Ej. Jueves 10:00 AM (PET / GMT-5)" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="preferredDate" data-i18n="lbl_date">Fecha tentativa (opcional)</label>
+              <input id="preferredDate" name="preferredDate" type="date" />
+            </div>
+
+            <div class="form-group">
+              <label for="preferredTime" data-i18n="lbl_time">Horario tentativo (opcional)</label>
+              <input id="preferredTime" name="preferredTime" type="time" />
+            </div>
           </div>
 
           <div class="form-group">
@@ -1314,11 +1355,11 @@
             <textarea id="bottleneck" name="bottleneck" rows="3" placeholder="¿Qué limita el crecimiento hoy?" required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="btn_submit">
+          <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%;" data-i18n="btn_submit">
             Enviar solicitud de diagnóstico
           </button>
 
-          <p class="form-status" id="formStatus" data-i18n="form_notice">
+          <p class="form-status" id="formStatus" role="status" aria-live="polite" data-i18n="form_notice">
             Recibirás respuesta directa desde nuestro equipo en menos de 24 horas hábiles.
           </p>
         </form>
@@ -1329,16 +1370,25 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <div class="brand-wordmark" style="font-size: 1.15rem; margin-bottom: 6px;">
-          Lever<span>HUB</span>
-        </div>
+        <a href="#inicio" class="brand-logo" style="margin-bottom: 6px;" aria-label="LeverHUB volver al inicio">
+          <img
+            src="logo-leverhub.png"
+            alt="LeverHUB"
+            width="135"
+            height="30"
+            class="brand-logo-img"
+            style="height: 30px;"
+            onerror="this.style.display='none'; document.getElementById('footerFallbackText').style.display='inline';"
+          />
+          <span id="footerFallbackText" class="brand-wordmark" style="display:none; font-size: 1.15rem;">Lever<span>HUB</span></span>
+        </a>
         <p style="font-size: 0.85rem; color: var(--text-dark-muted);" data-i18n="footer_copy">
           © LeverHUB. Todos los derechos reservados. · Business Growth Partner · Latam
         </p>
       </div>
 
       <div class="footer-links">
-        <a href="mailto:leverhub.latam@gmail.com?subject=Consulta%20LeverHUB" onclick="trackEvent('contact_email_click', {location: 'footer'})">contacto@leverhub.lat</a>
+        <a href="#contacto" onclick="focusLeadForm(event)">contacto@leverhub.lat</a>
         <a href="#servicios" data-i18n="nav_services">Servicios</a>
         <a href="#casos" data-i18n="nav_cases">Casos</a>
         <a href="#inicio" data-i18n="footer_top">Volver al inicio</a>
@@ -1350,8 +1400,9 @@
     const CONFIG = {
       MASK_EMAIL: "contacto@leverhub.lat",
       REAL_INBOX: "leverhub.latam@gmail.com",
-      WHATSAPP_NUMBER: "51999999999",
-      WHATSAPP_DISPLAY: "+51 999 999 999"
+      FORM_ENDPOINT: "https://formsubmit.co/ajax/leverhub.latam@gmail.com",
+      WHATSAPP_NUMBER: "51966835740",
+      WHATSAPP_DISPLAY: "+51 966 835 740"
     };
 
     function trackEvent(eventName, params) {
@@ -1437,7 +1488,7 @@
         n_title: "Encuentra tu próxima palanca de crecimiento.",
         n_subtitle: "Cuéntanos qué está frenando el negocio. Revisaremos tu contexto y llegaremos a la conversación con foco.",
         book_title: "¿Prefieres un canal directo de alta prioridad?",
-        book_desc: "Si ya tienes claro el reto de tu empresa, escríbenos directamente por WhatsApp o correo ejecutivo para coordinar tu diagnóstico de 30 minutos.",
+        book_desc: "Si ya tienes claro el reto de tu empresa, escríbenos directamente por WhatsApp o envía el formulario para coordinar tu diagnóstico de 30 minutos.",
         btn_whatsapp: "Conversar por WhatsApp (" + CONFIG.WHATSAPP_DISPLAY + ")",
         lbl_direct_email: "Correo directo",
         btn_copy_email: "Copiar correo",
@@ -1453,11 +1504,14 @@
         rev_opt2: "$15,000 – $50,000 USD / mes",
         rev_opt3: "$50,000 – $150,000 USD / mes",
         rev_opt4: "Más de $150,000 USD / mes",
-        lbl_date: "Fecha y horario tentativo (opcional)",
+        lbl_date: "Fecha tentativa (opcional)",
+        lbl_time: "Horario tentativo (opcional)",
         lbl_bottleneck: "Mayor cuello de botella actual",
         btn_submit: "Enviar solicitud de diagnóstico",
         form_notice: "Recibirás respuesta directa desde nuestro equipo en menos de 24 horas hábiles.",
-        form_sending_msg: "Abriendo tu cliente de correo hacia " + CONFIG.REAL_INBOX + " (máscara " + CONFIG.MASK_EMAIL + ")...",
+        form_sending_msg: "Enviando solicitud...",
+        form_sent_msg: "Enviado. Tu solicitud se envió correctamente; te responderemos en menos de 24 horas hábiles.",
+        form_error_msg: "No se pudo completar el envío en este momento. Inténtalo de nuevo o escríbenos por WhatsApp.",
         footer_copy: "© LeverHUB. Todos los derechos reservados. · Business Growth Partner · Latam",
         footer_top: "Volver al inicio"
       },
@@ -1538,7 +1592,7 @@
         n_title: "Find your next growth lever.",
         n_subtitle: "Tell us what is holding back growth. We'll review your context and come into the call focused.",
         book_title: "Prefer a high-priority direct channel?",
-        book_desc: "If your business challenge is already clear, reach out directly via WhatsApp or executive email to schedule your 30-minute diagnostic.",
+        book_desc: "If your business challenge is already clear, reach out directly via WhatsApp or submit the form to schedule your 30-minute diagnostic.",
         btn_whatsapp: "Chat on WhatsApp (" + CONFIG.WHATSAPP_DISPLAY + ")",
         lbl_direct_email: "Direct email",
         btn_copy_email: "Copy email",
@@ -1554,11 +1608,14 @@
         rev_opt2: "$15,000 – $50,000 USD / mo",
         rev_opt3: "$50,000 – $150,000 USD / mo",
         rev_opt4: "Over $150,000 USD / mo",
-        lbl_date: "Preferred date & time (optional)",
+        lbl_date: "Preferred date (optional)",
+        lbl_time: "Preferred time (optional)",
         lbl_bottleneck: "Biggest current bottleneck",
         btn_submit: "Send diagnostic request",
         form_notice: "You will receive a direct response from our team within 24 business hours.",
-        form_sending_msg: "Opening your email client to " + CONFIG.REAL_INBOX + " (mask " + CONFIG.MASK_EMAIL + ")...",
+        form_sending_msg: "Sending request...",
+        form_sent_msg: "Sent. Your request has been submitted; we will get back to you within 24 business hours.",
+        form_error_msg: "Could not send your request right now. Please try again or reach out via WhatsApp.",
         footer_copy: "© LeverHUB. All rights reserved. · Business Growth Partner · Latam",
         footer_top: "Back to top"
       }
@@ -1604,6 +1661,18 @@
       btn.setAttribute("aria-expanded", "false");
     }
 
+    function focusLeadForm(e) {
+      if (e) e.preventDefault();
+      trackEvent("contact_email_click", { location: "contact_section" });
+      const nameInput = document.getElementById("name");
+      if (nameInput) {
+        nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(function () {
+          nameInput.focus();
+        }, 350);
+      }
+    }
+
     function openWhatsApp(e) {
       e.preventDefault();
       const lang = document.documentElement.lang || "es";
@@ -1629,40 +1698,76 @@
     function handleFormSubmit(e) {
       e.preventDefault();
       const lang = document.documentElement.lang || "es";
+      const dict = translations[lang] || translations.es;
+      const formEl = document.getElementById("leadForm");
       const statusEl = document.getElementById("formStatus");
+      const submitBtn = document.getElementById("submitBtn");
 
       const name = document.getElementById("name").value.trim();
       const email = document.getElementById("email").value.trim();
       const company = document.getElementById("company").value.trim();
       const revenue = document.getElementById("revenue").value;
-      const preferredDate = document.getElementById("preferredDate").value.trim() || "Por definir";
+      const preferredDate = document.getElementById("preferredDate").value;
+      const preferredTime = document.getElementById("preferredTime").value;
       const bottleneck = document.getElementById("bottleneck").value.trim();
+
+      const scheduleParts = [];
+      if (preferredDate) scheduleParts.push(preferredDate);
+      if (preferredTime) scheduleParts.push(preferredTime);
+      const preferredSchedule = scheduleParts.length ? scheduleParts.join(" · ") : "Por definir";
 
       trackEvent("diagnostic_form_submit", {
         company: company,
         revenue_tier: revenue,
+        preferred_schedule: preferredSchedule,
         language: lang
       });
 
-      const subject = encodeURIComponent("[Diagnóstico LeverHUB] " + company + " — " + name);
-      const bodyLines = [
-        "Hola equipo de LeverHUB (" + CONFIG.MASK_EMAIL + "),",
-        "",
-        "Solicito un diagnóstico de crecimiento gratuito (30 min):",
-        "• Nombre: " + name,
-        "• Email de trabajo: " + email,
-        "• Empresa: " + company,
-        "• Facturación mensual aprox.: " + revenue,
-        "• Fecha/horario tentativo: " + preferredDate,
-        "• Mayor cuello de botella actual: " + bottleneck,
-        "",
-        "Enviado desde leverhub.lat"
-      ];
-      const body = encodeURIComponent(bodyLines.join("\n"));
+      submitBtn.disabled = true;
+      statusEl.classList.remove("is-sent", "is-error");
+      statusEl.textContent = dict.form_sending_msg;
 
-      statusEl.textContent = translations[lang].form_sending_msg;
-      window.location.href = "mailto:" + CONFIG.REAL_INBOX + "?subject=" + subject + "&body=" + body;
+      fetch(CONFIG.FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify({
+          _subject: "[Diagnóstico LeverHUB] " + company + " — " + name,
+          _captcha: "false",
+          nombre: name,
+          email_trabajo: email,
+          empresa: company,
+          facturacion_mensual: revenue,
+          fecha_tentativa: preferredDate || "Por definir",
+          horario_tentativo: preferredTime || "Por definir",
+          cuello_de_botella: bottleneck,
+          origen: "https://leverhub.lat"
+        })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("Network response error");
+          return res.json();
+        })
+        .then(function () {
+          statusEl.classList.remove("is-error");
+          statusEl.classList.add("is-sent");
+          statusEl.textContent = dict.form_sent_msg;
+          formEl.reset();
+        })
+        .catch(function () {
+          statusEl.classList.remove("is-sent");
+          statusEl.classList.add("is-error");
+          statusEl.textContent = dict.form_error_msg;
+        })
+        .finally(function () {
+          submitBtn.disabled = false;
+        });
     }
   </script>
 </body>
 </html>
+```[cite: 18]
+
+¿Ya tienes listo el PNG de tu logo para subirlo como `logo-leverhub.png` en la raíz del repositorio junto con este `index.html`?
