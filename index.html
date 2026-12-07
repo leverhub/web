@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LeverHUB | Datos que activan, equipos que escalan</title>
   <meta name="description" content="Conectamos estrategia comercial, marketing, transformación digital e IA aplicada para convertir oportunidades en crecimiento rentable en LATAM." />
-    <meta name="theme-color" content="#090C0A" />
+  <meta name="theme-color" content="#090C0A" />
   <link rel="icon" type="image/png" href="favicon-leverhub.png" />
   <link rel="shortcut icon" type="image/png" href="favicon-leverhub.png" />
   <link rel="apple-touch-icon" href="favicon-leverhub.png" />
@@ -15,8 +15,8 @@
   <meta property="og:description" content="Conectamos estrategia comercial, marketing, transformación digital e IA aplicada para convertir oportunidades en crecimiento rentable en LATAM." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://leverhub.lat/" />
-  <meta property="og:image" content="https://leverhub.lat/og-leverhub.png?v=2" />
-  <meta property="og:image:secure_url" content="https://leverhub.lat/og-leverhub.png?v=2" />
+  <meta property="og:image" content="https://leverhub.lat/og-leverhub.png" />
+  <meta property="og:image:secure_url" content="https://leverhub.lat/og-leverhub.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LeverHUB | Datos que activan, equipos que escalan" />
   <meta name="twitter:description" content="Conectamos estrategia comercial, marketing, transformación digital e IA aplicada para convertir oportunidades en crecimiento rentable en LATAM." />
-  <meta name="twitter:image" content="https://leverhub.lat/og-leverhub.png?v=2" />
+  <meta name="twitter:image" content="https://leverhub.lat/og-leverhub.png" />
 
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K4Z8LF3G"></script>
@@ -103,7 +103,8 @@
       --radius-md: 14px;
       --radius-lg: 20px;
       --container-max: 1200px;
-      --transition: 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --header-h: 72px;
+      --transition: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     .theme-dark {
@@ -146,7 +147,9 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: var(--header-h);
       font-size: 16px;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -156,15 +159,20 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+      width: 100%;
     }
 
     a {
       color: inherit;
       text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     button, input, textarea, select {
       font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
     .container {
@@ -174,11 +182,13 @@
       padding: 0 24px;
     }
 
+    /* HEADER */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(9, 12, 10, 0.88);
+      z-index: 200;
+      background: rgba(9, 12, 10, 0.94);
+      -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-dark);
     }
@@ -187,8 +197,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
-      gap: 16px;
+      height: var(--header-h);
+      gap: 14px;
     }
 
     .brand-logo {
@@ -196,6 +206,7 @@
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
+      min-height: 44px;
     }
 
     .brand-logo-img {
@@ -219,28 +230,30 @@
       text-shadow: 0 0 18px rgba(62, 207, 142, 0.35);
     }
 
-    .nav-links {
+    .nav-desktop {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
       list-style: none;
     }
 
-    .nav-links a {
+    .nav-desktop a {
       font-size: 0.92rem;
       font-weight: 500;
       color: var(--text-dark-secondary);
+      padding: 8px 4px;
       transition: color var(--transition);
     }
 
-    .nav-links a:hover {
+    .nav-desktop a:hover {
       color: var(--green-neon);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .lang-switch {
@@ -255,9 +268,11 @@
       border: none;
       background: transparent;
       color: var(--text-dark-secondary);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      padding: 5px 9px;
+      min-width: 36px;
+      min-height: 34px;
+      padding: 6px 10px;
       border-radius: 6px;
       cursor: pointer;
       transition: all var(--transition);
@@ -272,15 +287,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      text-align: center;
       gap: 8px;
       font-weight: 600;
       font-size: 0.92rem;
+      line-height: 1.3;
+      min-height: 46px;
       border-radius: var(--radius-sm);
       padding: 12px 20px;
       border: 1px solid transparent;
       cursor: pointer;
       transition: all var(--transition);
-      white-space: nowrap;
+      white-space: normal;
+      user-select: none;
     }
 
     .btn-primary {
@@ -291,6 +310,12 @@
     .btn-primary:hover:not(:disabled) {
       background: var(--accent-btn-hover);
       transform: translateY(-1px);
+    }
+
+    .btn-primary:active:not(:disabled),
+    .btn-secondary:active,
+    .btn-whatsapp:active {
+      transform: scale(0.985);
     }
 
     .btn-primary:disabled {
@@ -323,16 +348,79 @@
 
     .mobile-toggle {
       display: none;
-      background: transparent;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-dark-card);
       border: 1px solid var(--border-dark);
       color: #FFFFFF;
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: var(--radius-sm);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
+    .mobile-toggle:active {
+      background: rgba(62, 207, 142, 0.16);
+      border-color: var(--green-neon);
+    }
+
+    /* DRAWER MÓVIL */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      left: 0;
+      right: 0;
+      z-index: 199;
+      background: #0B100D;
+      border-bottom: 1px solid var(--border-dark);
+      padding: 20px 24px 28px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72);
+    }
+
+    .mobile-drawer.is-open {
+      display: block;
+    }
+
+    .mobile-drawer-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-drawer-list a {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 10px 8px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .mobile-drawer-list a:active {
+      color: var(--green-neon);
+    }
+
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      top: var(--header-h);
+      z-index: 198;
+      background: rgba(0, 0, 0, 0.58);
+    }
+
+    .mobile-backdrop.is-open {
+      display: block;
+    }
+
+    /* SECCIONES */
     .block-section {
       background-color: var(--section-bg);
       color: var(--text-primary);
@@ -346,7 +434,7 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -360,7 +448,7 @@
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
       font-weight: 800;
       line-height: 1.15;
       letter-spacing: -0.025em;
@@ -368,17 +456,18 @@
     }
 
     .section-subtitle {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       color: var(--text-secondary);
       max-width: 680px;
     }
 
     .section-header {
-      margin-bottom: 48px;
+      margin-bottom: 44px;
     }
 
+    /* HERO */
     .hero-section {
-      padding: 72px 0 88px;
+      padding: 68px 0 84px;
       background:
         radial-gradient(circle at 80% 18%, rgba(62, 207, 142, 0.14), transparent 42%),
         var(--bg-dark);
@@ -393,9 +482,9 @@
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.35rem, 4.8vw, 3.65rem);
+      font-size: clamp(2.1rem, 4.8vw, 3.65rem);
       font-weight: 800;
-      line-height: 1.08;
+      line-height: 1.1;
       letter-spacing: -0.03em;
       margin-bottom: 14px;
     }
@@ -406,7 +495,7 @@
 
     .hero-slogan {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: var(--green-mint);
       margin-bottom: 16px;
@@ -414,7 +503,7 @@
     }
 
     .hero-desc {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       color: var(--text-dark-secondary);
       margin-bottom: 28px;
       max-width: 580px;
@@ -423,7 +512,7 @@
     .hero-cta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 22px;
     }
 
@@ -437,6 +526,7 @@
 
     .hero-note::before {
       content: "";
+      flex-shrink: 0;
       width: 8px;
       height: 8px;
       border-radius: 50%;
@@ -482,7 +572,7 @@
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 12px;
       margin-bottom: 16px;
     }
 
@@ -495,14 +585,14 @@
 
     .metric-name {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-dark-muted);
       margin-bottom: 6px;
     }
 
     .metric-value {
       font-family: var(--font-mono);
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--green-neon);
       line-height: 1.1;
@@ -512,6 +602,7 @@
     .metric-desc {
       font-size: 0.8rem;
       color: var(--text-dark-secondary);
+      line-height: 1.4;
     }
 
     .panel-footer {
@@ -520,6 +611,7 @@
       line-height: 1.45;
     }
 
+    /* GRIDS Y TARJETAS */
     .grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -542,7 +634,7 @@
       background: var(--section-surface);
       border: 1px solid var(--section-border);
       border-radius: var(--radius-md);
-      padding: 26px;
+      padding: 24px;
       transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
     }
 
@@ -563,7 +655,7 @@
 
     .card h3 {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.14rem;
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -576,20 +668,21 @@
     .latam-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 28px;
+      gap: 10px;
+      margin-top: 24px;
     }
 
     .latam-pill {
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: var(--badge-bg);
       color: var(--accent);
       border: 1px solid var(--badge-border);
     }
 
+    /* CASOS */
     .case-top {
       display: flex;
       justify-content: space-between;
@@ -600,7 +693,7 @@
 
     .case-sector {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--accent);
@@ -635,6 +728,7 @@
       color: var(--text-secondary);
     }
 
+    /* FAQ */
     .faq-list {
       display: flex;
       flex-direction: column;
@@ -651,13 +745,15 @@
 
     .faq-trigger {
       width: 100%;
+      min-height: 58px;
       background: transparent;
       border: none;
       color: var(--text-primary);
-      padding: 20px 24px;
+      padding: 18px 20px;
       text-align: left;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
+      line-height: 1.4;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -665,10 +761,15 @@
       cursor: pointer;
     }
 
+    .faq-trigger:active {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
     .faq-icon {
       font-family: var(--font-mono);
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       color: var(--accent);
+      flex-shrink: 0;
       transition: transform var(--transition);
     }
 
@@ -678,15 +779,17 @@
 
     .faq-panel {
       display: none;
-      padding: 0 24px 20px;
+      padding: 0 20px 20px;
       color: var(--text-secondary);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
+      line-height: 1.6;
     }
 
     .faq-item.open .faq-panel {
       display: block;
     }
 
+    /* CONTACTO */
     .contact-grid {
       display: grid;
       grid-template-columns: 0.95fr 1.05fr;
@@ -722,7 +825,7 @@
 
     .channel-label {
       color: var(--text-muted);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-family: var(--font-mono);
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -733,13 +836,8 @@
       color: var(--accent);
       display: inline-flex;
       align-items: center;
+      min-height: 36px;
       gap: 6px;
-      transition: opacity var(--transition);
-    }
-
-    .channel-link:hover {
-      opacity: 0.82;
-      text-decoration: underline;
     }
 
     .copy-pill {
@@ -747,14 +845,16 @@
       color: var(--accent);
       border: 1px solid var(--badge-border);
       border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: all var(--transition);
     }
 
-    .copy-pill:hover {
+    .copy-pill:hover,
+    .copy-pill:active {
       background: var(--accent);
       color: #FFFFFF;
     }
@@ -784,16 +884,18 @@
       color: var(--text-primary);
     }
 
+    /* font-size 16px evita el zoom automático en iPhone Safari */
     .form-group input,
     .form-group textarea,
     .form-group select {
       width: 100%;
+      min-height: 46px;
       padding: 12px 14px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--section-border);
       background: var(--section-bg);
       color: var(--text-primary);
-      font-size: 0.94rem;
+      font-size: 16px;
       transition: border-color var(--transition);
     }
 
@@ -810,7 +912,7 @@
     }
 
     .form-status {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 0.88rem;
       font-weight: 500;
       color: var(--accent);
@@ -828,10 +930,11 @@
       color: #B91C1C;
     }
 
+    /* FOOTER */
     .site-footer {
       background: var(--bg-dark);
       color: var(--text-dark-secondary);
-      padding: 44px 0;
+      padding: 44px 0 calc(44px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border-dark);
     }
 
@@ -847,18 +950,24 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 22px;
+      gap: 18px;
       font-size: 0.9rem;
+    }
+
+    .footer-links a {
+      padding: 6px 0;
     }
 
     .footer-links a:hover {
       color: var(--green-neon);
     }
 
+    /* RESPONSIVE TABLET */
     @media (max-width: 1024px) {
       .hero-grid,
       .contact-grid {
         grid-template-columns: 1fr;
+        gap: 32px;
       }
 
       .grid-4 {
@@ -868,35 +977,66 @@
       .grid-3 {
         grid-template-columns: repeat(2, 1fr);
       }
-    }
 
-    @media (max-width: 768px) {
-      .nav-links,
-      .header-actions .btn {
+      .header-cta-desktop {
         display: none;
       }
+    }
 
-      .nav-links.mobile-open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 74px;
-        left: 0;
-        right: 0;
-        background: var(--bg-dark);
-        border-bottom: 1px solid var(--border-dark);
-        padding: 20px 24px;
-        gap: 16px;
+    /* RESPONSIVE MÓVIL */
+    @media (max-width: 768px) {
+      :root {
+        --header-h: 66px;
+      }
+
+      .container {
+        padding: 0 18px;
+      }
+
+      .nav-desktop {
+        display: none;
       }
 
       .mobile-toggle {
         display: inline-flex;
-        align-items: center;
-        justify-content: center;
       }
 
       .block-section {
-        padding: 64px 0;
+        padding: 56px 0;
+      }
+
+      .hero-section {
+        padding: 44px 0 60px;
+      }
+
+      .section-header {
+        margin-bottom: 32px;
+      }
+
+      .hero-cta-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-cta-row .btn {
+        width: 100%;
+      }
+
+      .growth-panel {
+        padding: 18px;
+      }
+
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .metric-box {
+        padding: 14px 12px;
+      }
+
+      .metric-value {
+        font-size: 1.38rem;
       }
 
       .grid-4,
@@ -904,14 +1044,32 @@
       .grid-2,
       .form-row-2 {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
 
-      .metrics-grid {
-        grid-template-columns: 1fr;
+      .card,
+      .booking-box,
+      .lead-form {
+        padding: 20px;
       }
 
       .brand-logo-img {
-        height: 32px;
+        height: 30px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        gap: 14px 20px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -923,7 +1081,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-logo" aria-label="LeverHUB inicio" onclick="closeMenu()">
+      <a href="#inicio" class="brand-logo js-close-menu" aria-label="LeverHUB inicio">
         <img
           src="logo-leverhub.png"
           alt="LeverHUB"
@@ -936,24 +1094,38 @@
       </a>
 
       <nav aria-label="Navegación principal">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#enfoque" data-i18n="nav_approach" onclick="closeMenu()">Enfoque</a></li>
-          <li><a href="#servicios" data-i18n="nav_services" onclick="closeMenu()">Servicios</a></li>
-          <li><a href="#casos" data-i18n="nav_cases" onclick="closeMenu()">Casos</a></li>
-          <li><a href="#como-trabajamos" data-i18n="nav_how" onclick="closeMenu()">Cómo trabajamos</a></li>
+        <ul class="nav-desktop">
+          <li><a href="#enfoque" data-i18n="nav_approach">Enfoque</a></li>
+          <li><a href="#servicios" data-i18n="nav_services">Servicios</a></li>
+          <li><a href="#casos" data-i18n="nav_cases">Casos</a></li>
+          <li><a href="#como-trabajamos" data-i18n="nav_how">Cómo trabajamos</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
         <div class="lang-switch" role="group" aria-label="Selector de idioma">
-          <button type="button" class="lang-btn active" id="btnEs" onclick="setLanguage('es')">ES</button>
-          <button type="button" class="lang-btn" id="btnEn" onclick="setLanguage('en')">EN</button>
+          <button type="button" class="lang-btn active" id="btnEs" data-lang="es">ES</button>
+          <button type="button" class="lang-btn" id="btnEn" data-lang="en">EN</button>
         </div>
-        <a href="#contacto" class="btn btn-primary" data-i18n="cta_booking" onclick="trackEvent('booking_cta_click', {location: 'header'})">Agenda tu diagnóstico de crecimiento gratuito (30 min)</a>
-        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú" aria-expanded="false" onclick="toggleMenu()">☰</button>
+        <a href="#contacto" class="btn btn-primary header-cta-desktop js-track-booking" data-location="header" data-i18n="cta_booking">Agenda tu diagnóstico de crecimiento gratuito (30 min)</a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
       </div>
     </div>
   </header>
+
+  <!-- Menú móvil dedicado fuera del header con blur -->
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <div class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
+    <ul class="mobile-drawer-list">
+      <li><a href="#enfoque" class="js-close-menu" data-i18n="nav_approach">Enfoque</a></li>
+      <li><a href="#servicios" class="js-close-menu" data-i18n="nav_services">Servicios</a></li>
+      <li><a href="#casos" class="js-close-menu" data-i18n="nav_cases">Casos</a></li>
+      <li><a href="#como-trabajamos" class="js-close-menu" data-i18n="nav_how">Cómo trabajamos</a></li>
+    </ul>
+    <a href="#contacto" class="btn btn-primary js-close-menu js-track-booking" data-location="mobile_menu" style="width: 100%;" data-i18n="cta_booking">
+      Agenda tu diagnóstico de crecimiento gratuito (30 min)
+    </a>
+  </div>
 
   <main id="inicio">
     <section class="block-section theme-dark hero-section">
@@ -968,7 +1140,7 @@
             Conectamos estrategia comercial, marketing, transformación digital e IA aplicada para convertir oportunidades en crecimiento rentable, medido de principio a fin.
           </p>
           <div class="hero-cta-row">
-            <a href="#contacto" class="btn btn-primary" data-i18n="cta_booking" onclick="trackEvent('booking_cta_click', {location: 'hero'})">Agenda tu diagnóstico de crecimiento gratuito (30 min)</a>
+            <a href="#contacto" class="btn btn-primary js-track-booking" data-location="hero" data-i18n="cta_booking">Agenda tu diagnóstico de crecimiento gratuito (30 min)</a>
             <a href="#casos" class="btn btn-secondary" data-i18n="cta_cases">Ver casos →</a>
           </div>
           <p class="hero-note" data-i18n="hero_bar">Estrategia, ejecución y medición en un mismo equipo.</p>
@@ -1034,4 +1206,838 @@
           <article class="card">
             <span class="step-num">03</span>
             <h3 data-i18n="step3_t">Ejecutar</h3>
-            <p data-i18n="step3_
+            <p data-i18n="step3_d">Probamos, aprendemos y ajustamos.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">04</span>
+            <h3 data-i18n="step4_t">Medir</h3>
+            <p data-i18n="step4_d">Conectamos cada acción con resultados. Cada resultado alimenta el siguiente experimento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="block-section theme-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="s_kicker">02 / CAPACIDADES</span>
+          <h2 class="section-title" data-i18n="s_title">Resolvemos el cuello de botella que frena tu crecimiento.</h2>
+          <p class="section-subtitle" data-i18n="s_subtitle">
+            Un equipo que conecta estrategia con ejecución, y tecnología con impacto medible.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="cap1_t">Estrategia comercial y ventas</h3>
+            <p data-i18n="cap1_d">Ordenamos la propuesta de valor, el proceso comercial y la gestión del pipeline para cerrar más oportunidades.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="cap2_t">Marketing y adquisición</h3>
+            <p data-i18n="cap2_d">Diseñamos growth, pauta, funnels y CRO para atraer demanda rentable y mejorar cada conversión.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="cap3_t">Transformación digital</h3>
+            <p data-i18n="cap3_d">Optimizamos procesos, herramientas y datos para reducir fricción y dar escala a la operación.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">04</span>
+            <h3 data-i18n="cap4_t">Desarrollo de software y plataformas</h3>
+            <p data-i18n="cap4_d">Diseñamos y construimos aplicaciones web, sistemas a medida, integraciones API y productos digitales listos para escalar.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">05</span>
+            <h3 data-i18n="cap5_t">IA aplicada y automatización</h3>
+            <p data-i18n="cap5_d">Integramos automatizaciones, agentes conversacionales y analítica avanzada conectados con los sistemas del cliente.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">06</span>
+            <h3 data-i18n="cap6_t">Auditoría y capacitación</h3>
+            <p data-i18n="cap6_d">Detectamos brechas, definimos un plan de mejora y transferimos capacidades al equipo.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">07</span>
+            <h3 data-i18n="cap7_t">Talento flexible</h3>
+            <p data-i18n="cap7_d">Sumamos perfiles remotos o talento integrado en la planilla del cliente según el objetivo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block-section theme-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="l_kicker">03 / EXPANSIÓN REGIONAL</span>
+          <h2 class="section-title" data-i18n="l_title">Tu aliado en LATAM.</h2>
+          <p class="section-subtitle" data-i18n="l_subtitle">
+            Llevamos tu marca al mercado latinoamericano con conocimiento local, ejecución coordinada y objetivos de crecimiento claros.
+          </p>
+        </div>
+
+        <div class="latam-pills">
+          <span class="latam-pill" data-i18n="lp1">Go-to-market local</span>
+          <span class="latam-pill" data-i18n="lp2">Operación en la región</span>
+          <span class="latam-pill" data-i18n="lp3">Adquisición de clientes</span>
+          <span class="latam-pill" data-i18n="lp4">Equipo y talento local</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="casos" class="block-section theme-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="c_kicker">04 / CASOS</span>
+          <h2 class="section-title" data-i18n="c_title">Impacto en métricas que importan.</h2>
+          <p class="section-subtitle" data-i18n="c_subtitle">
+            Ejemplos de cómo conectamos cada reto de negocio con una intervención medible.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="case-top">
+              <span class="case-sector" data-i18n="cs1_tag">SALUD</span>
+              <span class="case-impact">+24%</span>
+            </div>
+            <h3 data-i18n="cs1_t">Más citas desde la misma demanda</h3>
+            <p data-i18n="cs1_res">Tasa de reserva</p>
+            <div class="case-meta">
+              <div><strong data-i18n="lbl_challenge">RETO:</strong> <span data-i18n="cs1_c">Baja conversión entre consultas y reservas.</span></div>
+              <div><strong data-i18n="lbl_action">ACCIÓN:</strong> <span data-i18n="cs1_a">Rediseño de funnel, mensajes y seguimiento de pacientes.</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="case-top">
+              <span class="case-sector" data-i18n="cs2_tag">RETAIL</span>
+              <span class="case-impact">−18%</span>
+            </div>
+            <h3 data-i18n="cs2_t">Adquisición más eficiente</h3>
+            <p data-i18n="cs2_res">Costo de adquisición</p>
+            <div class="case-meta">
+              <div><strong data-i18n="lbl_challenge">RETO:</strong> <span data-i18n="cs2_c">Costo de adquisición en aumento y recompra estancada.</span></div>
+              <div><strong data-i18n="lbl_action">ACCIÓN:</strong> <span data-i18n="cs2_a">Segmentación por valor, pruebas de anuncios y automatización de recompra.</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="case-top">
+              <span class="case-sector" data-i18n="cs3_tag">SERVICIOS B2B</span>
+              <span class="case-impact">+31%</span>
+            </div>
+            <h3 data-i18n="cs3_t">Pipeline con mejor calidad</h3>
+            <p data-i18n="cs3_res">Oportunidades calificadas</p>
+            <div class="case-meta">
+              <div><strong data-i18n="lbl_challenge">RETO:</strong> <span data-i18n="cs3_c">Demasiados leads sin encaje para el equipo comercial.</span></div>
+              <div><strong data-i18n="lbl_action">ACCIÓN:</strong> <span data-i18n="cs3_a">Nuevo scoring, criterios de calificación y flujo de seguimiento.</span></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="case-top">
+              <span class="case-sector" data-i18n="cs4_tag">INMOBILIARIO</span>
+              <span class="case-impact">−42%</span>
+            </div>
+            <h3 data-i18n="cs4_t">Respuesta más rápida a cada consulta</h3>
+            <p data-i18n="cs4_res">Tiempo de primera respuesta</p>
+            <div class="case-meta">
+              <div><strong data-i18n="lbl_challenge">RETO:</strong> <span data-i18n="cs4_c">Demora en asignar y atender nuevos prospectos.</span></div>
+              <div><strong data-i18n="lbl_action">ACCIÓN:</strong> <span data-i18n="cs4_a">Enrutamiento automatizado y alertas conectadas al CRM.</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-trabajamos" class="block-section theme-light">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="w_kicker">05 / COLABORACIÓN</span>
+          <h2 class="section-title" data-i18n="w_title">Un compromiso claro. Un avance medible.</h2>
+          <p class="section-subtitle" data-i18n="w_subtitle">
+            Trabajamos junto a tu equipo, con prioridades acordadas y visibilidad sobre cada decisión.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <span class="step-num">01</span>
+            <h3 data-i18n="col1_t">Diagnóstico</h3>
+            <p data-i18n="col1_d">Entendemos el negocio, la data disponible y el principal cuello de botella.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">02</span>
+            <h3 data-i18n="col2_t">Plan</h3>
+            <p data-i18n="col2_d">Acordamos alcance, métricas de éxito, responsables y ritmo de trabajo.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">03</span>
+            <h3 data-i18n="col3_t">Ejecución</h3>
+            <p data-i18n="col3_d">Probamos iniciativas priorizadas con el equipo y los sistemas existentes.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">04</span>
+            <h3 data-i18n="col4_t">Medición</h3>
+            <p data-i18n="col4_d">Revisamos impacto, documentamos aprendizajes y definimos el siguiente paso.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block-section theme-dark">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="f_kicker">06 / PREGUNTAS FRECUENTES</span>
+          <h2 class="section-title" data-i18n="f_title">Antes de empezar.</h2>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span data-i18n="q1">¿Con qué tipo de empresas trabajan?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" data-i18n="a1">
+              Trabajamos con empresas en crecimiento y expansión en LATAM (salud, retail, B2B, inmobiliario y servicios) que buscan conectar estrategia comercial, marketing, datos e IA con resultados medibles.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q2">¿La primera sesión tiene costo?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" data-i18n="a2">
+              No. El diagnóstico inicial de 30 minutos es gratuito y sirve para revisar tu contexto, detectar fricciones clave y definir si hace sentido avanzar.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q3">¿Necesito tener toda mi data organizada?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" data-i18n="a3">
+              No es requisito. Partimos desde la información disponible y ordenamos la medición y los procesos a medida que avanzamos.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q4">¿Pueden ejecutar junto con nuestro equipo?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" data-i18n="a4">
+              Sí. Nos integramos con tu equipo comercial, de marketing o tecnología para ejecutar iniciativas y transferir capacidades.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q5">¿Cómo trabajan la IA y la automatización?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" data-i18n="a5">
+              Aplicamos automatizaciones, agentes conversacionales y analítica conectada a tus flujos reales para reducir tiempos de respuesta y fricción operativa.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span data-i18n="q6">¿Pueden ayudar a una marca extranjera a entrar a LATAM?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-panel" data-i18n="a6">
+              Sí. Acompañamos en estrategia go-to-market local, adquisición, operación y coordinación de talento en la región.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="block-section theme-light">
+      <div class="container contact-grid">
+        <div>
+          <span class="section-kicker" data-i18n="n_kicker">07 / SIGUIENTE PASO</span>
+          <h2 class="section-title" data-i18n="n_title">Encuentra tu próxima palanca de crecimiento.</h2>
+          <p class="section-subtitle" data-i18n="n_subtitle">
+            Cuéntanos qué está frenando el negocio. Revisaremos tu contexto y llegaremos a la conversación con foco.
+          </p>
+
+          <div class="booking-box">
+            <h3 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 6px;" data-i18n="book_title">
+              ¿Prefieres un canal directo de alta prioridad?
+            </h3>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;" data-i18n="book_desc">
+              Si ya tienes claro el reto de tu empresa, escríbenos directamente por WhatsApp o envía el formulario para coordinar tu diagnóstico de 30 minutos.
+            </p>
+
+            <!-- Enlace nativo directo para que iOS/Android abran la app de WhatsApp sin bloqueo de popup -->
+            <a
+              href="https://wa.me/51966835740?text=Hola%20equipo%20de%20LeverHUB%2C%20me%20gustar%C3%ADa%20coordinar%20el%20diagn%C3%B3stico%20de%20crecimiento%20gratuito%20de%2030%20minutos%20para%20mi%20empresa."
+              target="_blank"
+              rel="noopener noreferrer"
+              id="whatsappBtn"
+              class="btn btn-whatsapp"
+              style="width: 100%;"
+            >
+              <span data-i18n="btn_whatsapp">Conversar por WhatsApp (+51 966 835 740)</span>
+            </a>
+
+            <div class="high-intent-channels">
+              <div class="channel-row">
+                <div>
+                  <div class="channel-label" data-i18n="lbl_direct_email">Correo directo</div>
+                  <a href="#name" class="channel-link js-focus-form">
+                    contacto@leverhub.lat
+                  </a>
+                </div>
+                <button type="button" class="copy-pill" id="copyEmailBtn" data-i18n="btn_copy_email">
+                  Copiar correo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="lead-form" id="leadForm">
+          <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 18px;" data-i18n="form_heading">
+            Solicita tu diagnóstico gratuito
+          </h3>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="name" data-i18n="lbl_name">Nombre</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Tu nombre" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email" data-i18n="lbl_email">Email de trabajo</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="nombre@empresa.com" required />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="company" data-i18n="lbl_company">Empresa</label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="Nombre de tu empresa" required />
+            </div>
+
+            <div class="form-group">
+              <label for="revenue" data-i18n="lbl_revenue">Facturación mensual aprox.</label>
+              <select id="revenue" name="revenue" required>
+                <option value="" disabled selected data-i18n="rev_opt0">Selecciona un rango</option>
+                <option value="< $15k USD" data-i18n="rev_opt1">Menos de $15,000 USD / mes</option>
+                <option value="$15k - $50k USD" data-i18n="rev_opt2">$15,000 – $50,000 USD / mes</option>
+                <option value="$50k - $150k USD" data-i18n="rev_opt3">$50,000 – $150,000 USD / mes</option>
+                <option value="> $150k USD" data-i18n="rev_opt4">Más de $150,000 USD / mes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="preferredDate" data-i18n="lbl_date">Fecha tentativa (opcional)</label>
+              <input id="preferredDate" name="preferredDate" type="date" />
+            </div>
+
+            <div class="form-group">
+              <label for="preferredTime" data-i18n="lbl_time">Horario tentativo (opcional)</label>
+              <input id="preferredTime" name="preferredTime" type="time" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bottleneck" data-i18n="lbl_bottleneck">Mayor cuello de botella actual</label>
+            <textarea id="bottleneck" name="bottleneck" rows="3" placeholder="¿Qué limita el crecimiento hoy?" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%;" data-i18n="btn_submit">
+            Enviar solicitud de diagnóstico
+          </button>
+
+          <p class="form-status" id="formStatus" role="status" aria-live="polite" data-i18n="form_notice">
+            Recibirás respuesta directa desde nuestro equipo en menos de 24 horas hábiles.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a href="#inicio" class="brand-logo" style="margin-bottom: 6px;" aria-label="LeverHUB volver al inicio">
+          <img
+            src="logo-leverhub.png"
+            alt="LeverHUB"
+            width="135"
+            height="30"
+            class="brand-logo-img"
+            style="height: 30px;"
+            onerror="this.style.display='none'; document.getElementById('footerFallbackText').style.display='inline';"
+          />
+          <span id="footerFallbackText" class="brand-wordmark" style="display:none; font-size: 1.15rem;">Lever<span>HUB</span></span>
+        </a>
+        <p style="font-size: 0.85rem; color: var(--text-dark-muted);" data-i18n="footer_copy">
+          © LeverHUB. Todos los derechos reservados. · Business Growth Partner · Latam
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#name" class="js-focus-form">contacto@leverhub.lat</a>
+        <a href="#servicios" data-i18n="nav_services">Servicios</a>
+        <a href="#casos" data-i18n="nav_cases">Casos</a>
+        <a href="#inicio" data-i18n="footer_top">Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CONFIG = {
+        MASK_EMAIL: "contacto@leverhub.lat",
+        FORM_ENDPOINT: "https://formsubmit.co/ajax/leverhub.latam@gmail.com",
+        WHATSAPP_NUMBER: "51966835740",
+        WHATSAPP_DISPLAY: "+51 966 835 740"
+      };
+
+      function trackEvent(eventName, params) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push(Object.assign({ event: eventName }, params || {}));
+      }
+
+      const translations = {
+        es: {
+          nav_approach: "Enfoque",
+          nav_services: "Servicios",
+          nav_cases: "Casos",
+          nav_how: "Cómo trabajamos",
+          cta_booking: "Agenda tu diagnóstico de crecimiento gratuito (30 min)",
+          cta_cases: "Ver casos →",
+          hero_kicker: "CRECIMIENTO CON MÉTODO",
+          hero_title: 'Crecimiento que se mide. <span class="highlight">Resultados que se escalan.</span>',
+          hero_slogan: "Datos que activan, equipos que escalan.",
+          hero_desc: "Conectamos estrategia comercial, marketing, transformación digital e IA aplicada para convertir oportunidades en crecimiento rentable, medido de principio a fin.",
+          hero_bar: "Estrategia, ejecución y medición en un mismo equipo.",
+          panel_title: "PANEL DE CRECIMIENTO",
+          panel_badge: "Indicadores clave · 12 meses",
+          m_cac: "Menor costo de adquisición",
+          m_ltv: "Más valor por cliente",
+          m_roas: "Retorno sobre inversión publicitaria",
+          m_conv_label: "CONVERSIÓN",
+          m_conv: "Más oportunidades convertidas",
+          panel_disclaimer: "Indicadores de referencia según el punto de partida, el sector y el alcance de ejecución.",
+          m_kicker: "01 / MÉTODO",
+          m_title: "Decisiones basadas en datos.",
+          m_subtitle: "No perseguimos métricas de vanidad. Encontramos la palanca que limita el crecimiento, diseñamos una hipótesis y medimos su impacto en el negocio.",
+          step1_t: "Diagnosticar", step1_d: "Localizamos fricciones y oportunidades.",
+          step2_t: "Diseñar", step2_d: "Priorizamos hipótesis por impacto y costo.",
+          step3_t: "Ejecutar", step3_d: "Probamos, aprendemos y ajustamos.",
+          step4_t: "Medir", step4_d: "Conectamos cada acción con resultados. Cada resultado alimenta el siguiente experimento.",
+          s_kicker: "02 / CAPACIDADES",
+          s_title: "Resolvemos el cuello de botella que frena tu crecimiento.",
+          s_subtitle: "Un equipo que conecta estrategia con ejecución, y tecnología con impacto medible.",
+          cap1_t: "Estrategia comercial y ventas", cap1_d: "Ordenamos la propuesta de valor, el proceso comercial y la gestión del pipeline para cerrar más oportunidades.",
+          cap2_t: "Marketing y adquisición", cap2_d: "Diseñamos growth, pauta, funnels y CRO para atraer demanda rentable y mejorar cada conversión.",
+          cap3_t: "Transformación digital", cap3_d: "Optimizamos procesos, herramientas y datos para reducir fricción y dar escala a la operación.",
+          cap4_t: "Desarrollo de software y plataformas", cap4_d: "Diseñamos y construimos aplicaciones web, sistemas a medida, integraciones API y productos digitales listos para escalar.",
+          cap5_t: "IA aplicada y automatización", cap5_d: "Integramos automatizaciones, agentes conversacionales y analítica avanzada conectados con los sistemas del cliente.",
+          cap6_t: "Auditoría y capacitación", cap6_d: "Detectamos brechas, definimos un plan de mejora y transferimos capacidades al equipo.",
+          cap7_t: "Talento flexible", cap7_d: "Sumamos perfiles remotos o talento integrado en la planilla del cliente según el objetivo.",
+          l_kicker: "03 / EXPANSIÓN REGIONAL",
+          l_title: "Tu aliado en LATAM.",
+          l_subtitle: "Llevamos tu marca al mercado latinoamericano con conocimiento local, ejecución coordinada y objetivos de crecimiento claros.",
+          lp1: "Go-to-market local", lp2: "Operación en la región", lp3: "Adquisición de clientes", lp4: "Equipo y talento local",
+          c_kicker: "04 / CASOS",
+          c_title: "Impacto en métricas que importan.",
+          c_subtitle: "Ejemplos de cómo conectamos cada reto de negocio con una intervención medible.",
+          lbl_challenge: "RETO:", lbl_action: "ACCIÓN:",
+          cs1_tag: "SALUD", cs1_t: "Más citas desde la misma demanda", cs1_res: "Tasa de reserva",
+          cs1_c: "Baja conversión entre consultas y reservas.", cs1_a: "Rediseño de funnel, mensajes y seguimiento de pacientes.",
+          cs2_tag: "RETAIL", cs2_t: "Adquisición más eficiente", cs2_res: "Costo de adquisición",
+          cs2_c: "Costo de adquisición en aumento y recompra estancada.", cs2_a: "Segmentación por valor, pruebas de anuncios y automatización de recompra.",
+          cs3_tag: "SERVICIOS B2B", cs3_t: "Pipeline con mejor calidad", cs3_res: "Oportunidades calificadas",
+          cs3_c: "Demasiados leads sin encaje para el equipo comercial.", cs3_a: "Nuevo scoring, criterios de calificación y flujo de seguimiento.",
+          cs4_tag: "INMOBILIARIO", cs4_t: "Respuesta más rápida a cada consulta", cs4_res: "Tiempo de primera respuesta",
+          cs4_c: "Demora en asignar y atender nuevos prospectos.", cs4_a: "Enrutamiento automatizado y alertas conectadas al CRM.",
+          w_kicker: "05 / COLABORACIÓN",
+          w_title: "Un compromiso claro. Un avance medible.",
+          w_subtitle: "Trabajamos junto a tu equipo, con prioridades acordadas y visibilidad sobre cada decisión.",
+          col1_t: "Diagnóstico", col1_d: "Entendemos el negocio, la data disponible y el principal cuello de botella.",
+          col2_t: "Plan", col2_d: "Acordamos alcance, métricas de éxito, responsables y ritmo de trabajo.",
+          col3_t: "Ejecución", col3_d: "Probamos iniciativas priorizadas con el equipo y los sistemas existentes.",
+          col4_t: "Medición", col4_d: "Revisamos impacto, documentamos aprendizajes y definimos el siguiente paso.",
+          f_kicker: "06 / PREGUNTAS FRECUENTES",
+          f_title: "Antes de empezar.",
+          q1: "¿Con qué tipo de empresas trabajan?",
+          a1: "Trabajamos con empresas en crecimiento y expansión en LATAM (salud, retail, B2B, inmobiliario y servicios) que buscan conectar estrategia comercial, marketing, datos e IA con resultados medibles.",
+          q2: "¿La primera sesión tiene costo?",
+          a2: "No. El diagnóstico inicial de 30 minutos es gratuito y sirve para revisar tu contexto, detectar fricciones clave y definir si hace sentido avanzar.",
+          q3: "¿Necesito tener toda mi data organizada?",
+          a3: "No es requisito. Partimos desde la información disponible y ordenamos la medición y los procesos a medida que avanzamos.",
+          q4: "¿Pueden ejecutar junto con nuestro equipo?",
+          a4: "Sí. Nos integramos con tu equipo comercial, de marketing o tecnología para ejecutar iniciativas y transferir capacidades.",
+          q5: "¿Cómo trabajan la IA y la automatización?",
+          a5: "Aplicamos automatizaciones, agentes conversacionales y analítica conectada a tus flujos reales para reducir tiempos de respuesta y fricción operativa.",
+          q6: "¿Pueden ayudar a una marca extranjera a entrar a LATAM?",
+          a6: "Sí. Acompañamos en estrategia go-to-market local, adquisición, operación y coordinación de talento en la región.",
+          n_kicker: "07 / SIGUIENTE PASO",
+          n_title: "Encuentra tu próxima palanca de crecimiento.",
+          n_subtitle: "Cuéntanos qué está frenando el negocio. Revisaremos tu contexto y llegaremos a la conversación con foco.",
+          book_title: "¿Prefieres un canal directo de alta prioridad?",
+          book_desc: "Si ya tienes claro el reto de tu empresa, escríbenos directamente por WhatsApp o envía el formulario para coordinar tu diagnóstico de 30 minutos.",
+          btn_whatsapp: "Conversar por WhatsApp (" + CONFIG.WHATSAPP_DISPLAY + ")",
+          lbl_direct_email: "Correo directo",
+          btn_copy_email: "Copiar correo",
+          copied_label: "¡Copiado!",
+          wa_prefill: "Hola equipo de LeverHUB, me gustaría coordinar el diagnóstico de crecimiento gratuito de 30 minutos para mi empresa.",
+          form_heading: "Solicita tu diagnóstico gratuito",
+          lbl_name: "Nombre",
+          lbl_email: "Email de trabajo",
+          lbl_company: "Empresa",
+          lbl_revenue: "Facturación mensual aprox.",
+          rev_opt0: "Selecciona un rango",
+          rev_opt1: "Menos de $15,000 USD / mes",
+          rev_opt2: "$15,000 – $50,000 USD / mes",
+          rev_opt3: "$50,000 – $150,000 USD / mes",
+          rev_opt4: "Más de $150,000 USD / mes",
+          lbl_date: "Fecha tentativa (opcional)",
+          lbl_time: "Horario tentativo (opcional)",
+          lbl_bottleneck: "Mayor cuello de botella actual",
+          btn_submit: "Enviar solicitud de diagnóstico",
+          form_notice: "Recibirás respuesta directa desde nuestro equipo en menos de 24 horas hábiles.",
+          form_sending_msg: "Enviando solicitud...",
+          form_sent_msg: "Enviado. Tu solicitud se envió correctamente; te responderemos en menos de 24 horas hábiles.",
+          form_error_msg: "No se pudo completar el envío en este momento. Inténtalo de nuevo o escríbenos por WhatsApp.",
+          footer_copy: "© LeverHUB. Todos los derechos reservados. · Business Growth Partner · Latam",
+          footer_top: "Volver al inicio"
+        },
+        en: {
+          nav_approach: "Approach",
+          nav_services: "Services",
+          nav_cases: "Cases",
+          nav_how: "How we work",
+          cta_booking: "Book your free growth diagnostic (30 min)",
+          cta_cases: "See cases →",
+          hero_kicker: "SYSTEMATIC GROWTH",
+          hero_title: 'Growth you can measure. <span class="highlight">Results that scale.</span>',
+          hero_slogan: "Data that activates, teams that scale.",
+          hero_desc: "We connect commercial strategy, marketing, digital transformation, and applied AI to turn opportunities into profitable growth, measured end to end.",
+          hero_bar: "Strategy, execution, and measurement in one team.",
+          panel_title: "GROWTH PANEL",
+          panel_badge: "Key benchmarks · 12 months",
+          m_cac: "Lower customer acquisition cost",
+          m_ltv: "Higher customer lifetime value",
+          m_roas: "Return on ad spend",
+          m_conv_label: "CONVERSION",
+          m_conv: "More qualified opportunities converted",
+          panel_disclaimer: "Reference benchmarks depending on starting point, industry, and execution scope.",
+          m_kicker: "01 / METHOD",
+          m_title: "Data-driven decisions.",
+          m_subtitle: "We don't chase vanity metrics. We find the bottleneck limiting growth, design a hypothesis, and measure its business impact.",
+          step1_t: "Diagnose", step1_d: "We pinpoint friction and opportunities.",
+          step2_t: "Design", step2_d: "We prioritize hypotheses by impact and cost.",
+          step3_t: "Execute", step3_d: "We test, learn, and iterate.",
+          step4_t: "Measure", step4_d: "We link every move to outcomes. Every result fuels the next experiment.",
+          s_kicker: "02 / CAPABILITIES",
+          s_title: "We solve the bottleneck holding back your growth.",
+          s_subtitle: "A team connecting strategy with execution, and technology with measurable impact.",
+          cap1_t: "Commercial & sales strategy", cap1_d: "We structure value proposition, sales process, and pipeline management to close more deals.",
+          cap2_t: "Marketing & acquisition", cap2_d: "We build growth, paid media, funnels, and CRO to drive profitable demand and lift conversion.",
+          cap3_t: "Digital transformation", cap3_d: "We streamline workflows, tools, and data to cut friction and scale operations.",
+          cap4_t: "Software & platform development", cap4_d: "We design and build web applications, custom systems, API integrations, and digital products built to scale.",
+          cap5_t: "Applied AI & automation", cap5_d: "We integrate automations, conversational agents, and advanced analytics connected to client systems.",
+          cap6_t: "Audits & enablement", cap6_d: "We uncover gaps, define an improvement roadmap, and transfer capabilities to your team.",
+          cap7_t: "Flexible talent", cap7_d: "We add remote specialists or embedded talent aligned with your growth goals.",
+          l_kicker: "03 / REGIONAL EXPANSION",
+          l_title: "Your partner in LATAM.",
+          l_subtitle: "We bring your brand to Latin America with local insight, coordinated execution, and clear growth targets.",
+          lp1: "Local go-to-market", lp2: "Regional operations", lp3: "Customer acquisition", lp4: "Local team & talent",
+          c_kicker: "04 / CASES",
+          c_title: "Impact on metrics that matter.",
+          c_subtitle: "Examples showing how a business challenge connects to a measurable intervention.",
+          lbl_challenge: "CHALLENGE:", lbl_action: "ACTION:",
+          cs1_tag: "HEALTHCARE", cs1_t: "More appointments from the same demand", cs1_res: "Booking rate",
+          cs1_c: "Low conversion between inquiries and booked appointments.", cs1_a: "Funnel redesign, messaging, and patient follow-up.",
+          cs2_tag: "RETAIL", cs2_t: "More efficient acquisition", cs2_res: "Acquisition cost",
+          cs2_c: "Rising acquisition cost and flat repeat purchases.", cs2_a: "Value segmentation, ad testing, and repeat-purchase automation.",
+          cs3_tag: "B2B SERVICES", cs3_t: "Higher-quality pipeline", cs3_res: "Qualified opportunities",
+          cs3_c: "Too many poor-fit leads for the sales team.", cs3_a: "New lead scoring, qualification criteria, and follow-up flow.",
+          cs4_tag: "REAL ESTATE", cs4_t: "Faster response to every inquiry", cs4_res: "First response time",
+          cs4_c: "Delays assigning and responding to new prospects.", cs4_a: "Automated routing and CRM-connected alerts.",
+          w_kicker: "05 / COLLABORATION",
+          w_title: "Clear commitment. Measurable progress.",
+          w_subtitle: "We work alongside your team with agreed priorities and visibility on every decision.",
+          col1_t: "Discovery", col1_d: "We understand the business, available data, and primary bottleneck.",
+          col2_t: "Plan", col2_d: "We align on scope, success metrics, owners, and cadence.",
+          col3_t: "Execution", col3_d: "We test prioritized initiatives with your team and existing stack.",
+          col4_t: "Measurement", col4_d: "We review impact, document learnings, and define the next step.",
+          f_kicker: "06 / FAQ",
+          f_title: "Before we start.",
+          q1: "What types of companies do you work with?",
+          a1: "We partner with growing and expanding companies across LATAM (healthcare, retail, B2B, real estate, and services) looking to connect commercial strategy, marketing, data, and AI with measurable results.",
+          q2: "Does the first session cost anything?",
+          a2: "No. The initial 30-minute diagnostic is free and designed to review your context, spot key friction points, and see if there is a fit.",
+          q3: "Do I need all my data organized beforehand?",
+          a3: "Not required. We start with your current data and structure tracking and workflows as we move forward.",
+          q4: "Can you execute alongside our team?",
+          a4: "Yes. We work directly with your sales, marketing, or tech team to ship initiatives and build internal capability.",
+          q5: "How do you approach AI and automation?",
+          a5: "We implement automations, conversational agents, and analytics connected to your real workflows to reduce response times and operational drag.",
+          q6: "Can you help a foreign brand enter LATAM?",
+          a6: "Yes. We support local go-to-market strategy, acquisition, operations, and regional talent coordination.",
+          n_kicker: "07 / NEXT STEP",
+          n_title: "Find your next growth lever.",
+          n_subtitle: "Tell us what is holding back growth. We'll review your context and come into the call focused.",
+          book_title: "Prefer a high-priority direct channel?",
+          book_desc: "If your business challenge is already clear, reach out directly via WhatsApp or submit the form to schedule your 30-minute diagnostic.",
+          btn_whatsapp: "Chat on WhatsApp (" + CONFIG.WHATSAPP_DISPLAY + ")",
+          lbl_direct_email: "Direct email",
+          btn_copy_email: "Copy email",
+          copied_label: "Copied!",
+          wa_prefill: "Hi LeverHUB team, I'd like to schedule the free 30-minute growth diagnostic for my company.",
+          form_heading: "Request your free diagnostic",
+          lbl_name: "Name",
+          lbl_email: "Work email",
+          lbl_company: "Company",
+          lbl_revenue: "Approx. monthly revenue",
+          rev_opt0: "Select a range",
+          rev_opt1: "Under $15,000 USD / mo",
+          rev_opt2: "$15,000 – $50,000 USD / mo",
+          rev_opt3: "$50,000 – $150,000 USD / mo",
+          rev_opt4: "Over $150,000 USD / mo",
+          lbl_date: "Preferred date (optional)",
+          lbl_time: "Preferred time (optional)",
+          lbl_bottleneck: "Biggest current bottleneck",
+          btn_submit: "Send diagnostic request",
+          form_notice: "You will receive a direct response from our team within 24 business hours.",
+          form_sending_msg: "Sending request...",
+          form_sent_msg: "Sent. Your request has been submitted; we will get back to you within 24 business hours.",
+          form_error_msg: "Could not send your request right now. Please try again or reach out via WhatsApp.",
+          footer_copy: "© LeverHUB. All rights reserved. · Business Growth Partner · Latam",
+          footer_top: "Back to top"
+        }
+      };
+
+      const whatsappBtn = document.getElementById("whatsappBtn");
+      const mobileToggle = document.getElementById("mobileToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const mobileBackdrop = document.getElementById("mobileBackdrop");
+
+      function updateWhatsAppHref(lang) {
+        const dict = translations[lang] || translations.es;
+        const text = encodeURIComponent(dict.wa_prefill);
+        if (whatsappBtn) {
+          whatsappBtn.href = "https://wa.me/" + CONFIG.WHATSAPP_NUMBER + "?text=" + text;
+        }
+      }
+
+      function setLanguage(lang) {
+        const dict = translations[lang] || translations.es;
+        document.documentElement.lang = lang;
+
+        document.getElementById("btnEs").classList.toggle("active", lang === "es");
+        document.getElementById("btnEn").classList.toggle("active", lang === "en");
+
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n-html");
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+
+        updateWhatsAppHref(lang);
+        trackEvent("language_switch", { language: lang });
+      }
+
+      function openMenu() {
+        mobileDrawer.classList.add("is-open");
+        mobileBackdrop.classList.add("is-open");
+        mobileToggle.setAttribute("aria-expanded", "true");
+        mobileToggle.textContent = "✕";
+      }
+
+      function closeMenu() {
+        mobileDrawer.classList.remove("is-open");
+        mobileBackdrop.classList.remove("is-open");
+        mobileToggle.setAttribute("aria-expanded", "false");
+        mobileToggle.textContent = "☰";
+      }
+
+      function toggleMenu() {
+        if (mobileDrawer.classList.contains("is-open")) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      }
+
+      // Selector de idioma ES / EN
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLanguage(btn.getAttribute("data-lang"));
+        });
+      });
+
+      // Menú hamburguesa móvil
+      if (mobileToggle) {
+        mobileToggle.addEventListener("click", toggleMenu);
+      }
+      if (mobileBackdrop) {
+        mobileBackdrop.addEventListener("click", closeMenu);
+      }
+      document.querySelectorAll(".js-close-menu").forEach(function (el) {
+        el.addEventListener("click", closeMenu);
+      });
+
+      // Tracking de botones CTA de reserva
+      document.querySelectorAll(".js-track-booking").forEach(function (el) {
+        el.addEventListener("click", function () {
+          trackEvent("booking_cta_click", { location: el.getAttribute("data-location") || "unknown" });
+        });
+      });
+
+      // Acordeón FAQ táctil
+      document.querySelectorAll(".faq-trigger").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const item = button.closest(".faq-item");
+          const isOpen = item.classList.toggle("open");
+          button.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      });
+
+      // WhatsApp (usa enlace nativo <a> sin window.open bloqueado en móvil)
+      if (whatsappBtn) {
+        whatsappBtn.addEventListener("click", function () {
+          const lang = document.documentElement.lang || "es";
+          trackEvent("whatsapp_contact_click", { location: "high_intent_box", language: lang });
+        });
+      }
+
+      // Foco suave al formulario desde enlaces de correo
+      document.querySelectorAll(".js-focus-form").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          trackEvent("contact_email_click", { location: "contact_section" });
+          const nameInput = document.getElementById("name");
+          if (nameInput) {
+            nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(function () {
+              nameInput.focus();
+            }, 350);
+          }
+        });
+      });
+
+      // Copiar correo con fallback para navegadores móviles sin HTTPS clipboard
+      const copyEmailBtn = document.getElementById("copyEmailBtn");
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener("click", function () {
+          const lang = document.documentElement.lang || "es";
+          const dict = translations[lang] || translations.es;
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(CONFIG.MASK_EMAIL).catch(function () {});
+          } else {
+            const temp = document.createElement("textarea");
+            temp.value = CONFIG.MASK_EMAIL;
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            try { document.execCommand("copy"); } catch (err) {}
+            document.body.removeChild(temp);
+          }
+
+          copyEmailBtn.textContent = dict.copied_label;
+          trackEvent("contact_email_copy", { email_shown: CONFIG.MASK_EMAIL });
+          setTimeout(function () {
+            copyEmailBtn.textContent = dict.btn_copy_email;
+          }, 2200);
+        });
+      }
+
+      // Envío de formulario
+      const leadForm = document.getElementById("leadForm");
+      if (leadForm) {
+        leadForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const lang = document.documentElement.lang || "es";
+          const dict = translations[lang] || translations.es;
+          const statusEl = document.getElementById("formStatus");
+          const submitBtn = document.getElementById("submitBtn");
+
+          const name = document.getElementById("name").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const company = document.getElementById("company").value.trim();
+          const revenue = document.getElementById("revenue").value;
+          const preferredDate = document.getElementById("preferredDate").value;
+          const preferredTime = document.getElementById("preferredTime").value;
+          const bottleneck = document.getElementById("bottleneck").value.trim();
+
+          const scheduleParts = [];
+          if (preferredDate) scheduleParts.push(preferredDate);
+          if (preferredTime) scheduleParts.push(preferredTime);
+          const preferredSchedule = scheduleParts.length ? scheduleParts.join(" · ") : "Por definir";
+
+          trackEvent("diagnostic_form_submit", {
+            company: company,
+            revenue_tier: revenue,
+            preferred_schedule: preferredSchedule,
+            language: lang
+          });
+
+          submitBtn.disabled = true;
+          statusEl.classList.remove("is-sent", "is-error");
+          statusEl.textContent = dict.form_sending_msg;
+
+          fetch(CONFIG.FORM_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: "[Diagnóstico LeverHUB] " + company + " — " + name,
+              _captcha: "false",
+              nombre: name,
+              email_trabajo: email,
+              empresa: company,
+              facturacion_mensual: revenue,
+              fecha_tentativa: preferredDate || "Por definir",
+              horario_tentativo: preferredTime || "Por definir",
+              cuello_de_botella: bottleneck,
+              origen: "https://leverhub.lat"
+            })
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error("Network response error");
+              return res.json();
+            })
+            .then(function () {
+              statusEl.classList.remove("is-error");
+              statusEl.classList.add("is-sent");
+              statusEl.textContent = dict.form_sent_msg;
+              leadForm.reset();
+            })
+            .catch(function () {
+              statusEl.classList.remove("is-sent");
+              statusEl.classList.add("is-error");
+              statusEl.textContent = dict.form_error_msg;
+            })
+            .finally(function () {
+              submitBtn.disabled = false;
+            });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
