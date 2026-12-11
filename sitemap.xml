@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- Página principal (bilingüe ES/EN integrada) -->
+  <url>
+    <loc>https://leverhub.lat/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://leverhub.lat/" />
+    <xhtml:link rel="alternate" hreflang="es-PE" href="https://leverhub.lat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://leverhub.lat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://leverhub.lat/" />
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://leverhub.lat/og-leverhub.png?v=2</image:loc>
+      <image:title>LeverHUB — Datos que activan, equipos que escalan</image:title>
+      <image:caption>Business Growth Partner en LATAM: estrategia comercial, marketing, transformación digital, software e IA aplicada.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://leverhub.lat/logo-leverhub.png</image:loc>
+      <image:title>Logo LeverHUB</image:title>
+    </image:image>
+  </url>
+</urlset>
